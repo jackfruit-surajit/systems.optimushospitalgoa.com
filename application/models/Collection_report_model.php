@@ -48,7 +48,7 @@ class Collection_report_model extends MY_Model
                 WHERE s.is_active = 1
                   AND (LOWER(r.name) LIKE '%doctor%' OR s.id IN (" . implode(',', self::PERMANENT_DOCTOR_IDS) . "))
                   AND LOWER(TRIM(s.name)) NOT IN ('self', 'rmo', 'physiotherapy')
-                ORDER BY s.name ASC, s.surname ASC";
+                ORDER BY full_name ASC";
         return $this->db->query($sql)->result_array();
     }
 
@@ -66,7 +66,7 @@ class Collection_report_model extends MY_Model
                 LEFT JOIN transactions t ON t.received_by = s.id
                 WHERE t.id IS NOT NULL
                    OR (s.is_active = 1 AND LOWER(r.name) IN ('super admin', 'admin', 'accountant', 'receptionist'))
-                ORDER BY s.name ASC, s.surname ASC";
+                ORDER BY full_name ASC";
         return $this->db->query($sql)->result_array();
     }
 
