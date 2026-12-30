@@ -201,19 +201,13 @@ $details  = $report['details'];
 
 <script>
 $(function() {
-    if ($.fn.DataTable) {
-        $('#cr_staff_summary').DataTable({
-            pageLength: 25,
-            order: [[3, 'desc']],
-            dom: 'Bfrtip',
-            buttons: ['copy', 'csv', 'excel', 'pdf', 'print']
-        });
-        $('#cr_staff_details').DataTable({
-            pageLength: 25,
-            order: [[0, 'desc']],
-            dom: 'Bfrtip',
-            buttons: ['copy', 'csv', 'excel', 'print']
-        });
-    }
+    window.crInitTable('#cr_staff_summary', {
+        order: [[3, 'desc']],
+        pageLength: 10
+    });
+    window.crInitTable('#cr_staff_details', {
+        order: [[0, 'desc']],
+        pageLength: 10
+    });
 });
 </script>

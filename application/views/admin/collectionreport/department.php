@@ -186,7 +186,7 @@ $txn_sections   = $report['txn_sections'];
                     <div class="col-lg-4">
                         <h5 class="mb-2"><i class="fas fa-cash-register me-1"></i> Actual Receipts by Section</h5>
                         <div class="table-responsive">
-                            <table class="table table-bordered table-sm align-middle">
+                            <table class="table table-bordered table-sm align-middle" id="cr_txn_sections_table">
                                 <thead class="table-light">
                                     <tr>
                                         <th>Section</th>
@@ -230,20 +230,18 @@ $txn_sections   = $report['txn_sections'];
 
 <script>
 $(function() {
-    if ($.fn.DataTable) {
-        $('#cr_service_table').DataTable({
-            paging: false,
-            searching: false,
-            info: false,
-            dom: 'Bfrtip',
-            buttons: ['copy', 'csv', 'excel', 'print']
-        });
-        $('#cr_dept_table').DataTable({
-            pageLength: 25,
-            order: [[6, 'desc']],
-            dom: 'Bfrtip',
-            buttons: ['copy', 'csv', 'excel', 'pdf', 'print']
-        });
-    }
+    window.crInitTable('#cr_service_table', {
+        order: [[9, 'desc']],
+        pageLength: 10
+    });
+    window.crInitTable('#cr_dept_table', {
+        order: [[6, 'desc']],
+        pageLength: 10
+    });
+    window.crInitTable('#cr_txn_sections_table', {
+        order: [[2, 'desc']],
+        pageLength: 10,
+        dom: '<"cr-dt-toolbar"f<"cr-dt-toolbar-right"l>><"table-responsive"rt><"cr-dt-footer"ip>'
+    });
 });
 </script>

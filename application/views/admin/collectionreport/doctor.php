@@ -203,19 +203,13 @@ function toggleCustomDates(sel) {
     }
 }
 $(function() {
-    if ($.fn.DataTable) {
-        $('#cr_doctor_summary').DataTable({
-            pageLength: 25,
-            order: [[6, 'desc']],
-            dom: 'Bfrtip',
-            buttons: ['copy', 'csv', 'excel', 'pdf', 'print']
-        });
-        $('#cr_doctor_details').DataTable({
-            pageLength: 25,
-            order: [[0, 'desc']],
-            dom: 'Bfrtip',
-            buttons: ['copy', 'csv', 'excel', 'print']
-        });
-    }
+    window.crInitTable('#cr_doctor_summary', {
+        order: [[6, 'desc']],
+        pageLength: 10
+    });
+    window.crInitTable('#cr_doctor_details', {
+        order: [[0, 'desc']],
+        pageLength: 10
+    });
 });
 </script>
